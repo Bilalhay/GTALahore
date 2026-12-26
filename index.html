@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Lahore • Street Shift 02</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}body{margin:0;overflow:hidden;background:#10191f;color:#fff;font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}button{font:inherit;cursor:pointer;color:inherit;border:0}button:hover{filter:brightness(1.17)}button:active{transform:scale(.97)}#world,.full{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#world{cursor:grab}#world:active{cursor:grabbing}[hidden]{display:none!important}
+#load{display:grid;place-items:center;background:radial-gradient(ellipse at bottom,#263f45,#0b1119);z-index:8;text-align:center}#load small{display:block;margin:18px;color:#b8d2cb}#load hr{width:55px;height:3px;border:0;background:#d1ff57;animation:slide 1s ease infinite alternate}@keyframes slide{to{transform:scaleX(2.8)}}
+#start{background:linear-gradient(90deg,#091420ef 0%,#0d1625df 15%,#0c192866 40%,transparent 68%),linear-gradient(0deg,#11182094,transparent 34%);display:flex;align-items:center;padding-left:6vw}
+.over{font-size:11px;letter-spacing:2px;font-weight:bold;color:#d1ff57;text-transform:uppercase;display:flex;align-items:center;gap:10px}.over:before{content:'';display:inline-block;width:25px;height:2px;background:currentColor}
+h1{font:italic 1000 clamp(50px,7.5vw,115px)/.86 Arial,sans-serif;letter-spacing:-.07em;margin:28px 0 20px;text-shadow:1px 4px 12px #0003}h1 span{display:block;font-size:.65em;letter-spacing:-.058em;color:#d1ff57;margin-top:.12em}
+.intro{font-size:14px;color:#e7eceb;line-height:1.55;margin:22px 0 26px}
+.go{background:#d1ff57;color:#101918;padding:16px 22px;border-radius:6px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;gap:40px;align-items:center;min-width:205px}.go b{font-size:19px}
+.link{display:inline-block;padding:12px 0;margin:10px 20px 0 0;background:none;font-size:12px;font-weight:700;color:#f1f6fc}
+#corner{position:absolute;bottom:40px;right:4vw;text-shadow:1px 2px 7px #000;text-align:right;font-size:17px;font-weight:bold}small{font-size:11px;line-height:1.55;color:#c2d1d6}
+#credit{position:absolute;font-size:10px;bottom:0;right:0;background:#0c171d9e;padding:4px 7px;color:#e3eaeb;z-index:5}a{color:inherit}#credit button{padding:0;background:none;text-decoration:underline}
+#hud{pointer-events:none;text-shadow:0 2px 5px #0006}.box{background:#0b151ee6;border-radius:10px;box-shadow:0 4px 22px #0002}
+#job{position:absolute;top:24px;left:24px;padding:16px 18px;max-width:340px}#job strong{display:block;font-size:19px;margin:9px 0 6px}#job small{display:block;font-size:12px}#money{font-size:15px;font-weight:bold;color:#d1ff57}
+#right{position:absolute;top:24px;right:24px;display:flex;gap:9px;align-items:center;padding:8px 10px 8px 16px}#right button{pointer-events:auto;background:#ffffff1c;font-size:12px;font-weight:bold;padding:9px 11px;border-radius:5px}
+#mini{position:absolute;left:25px;bottom:40px;width:clamp(145px,16vw,230px);aspect-ratio:1;border-radius:100%;box-shadow:0 0 0 4px #eaf2e8cc,0 7px 20px #101d2555;cursor:pointer;pointer-events:auto}
+#road{position:absolute;bottom:39px;left:clamp(175px,18vw,270px);padding:10px 14px;font-size:12px;font-weight:bold;max-width:35vw}
+#meter{position:absolute;right:32px;bottom:46px;text-align:right;text-shadow:0 2px 9px #061622}#meter b{font-size:52px;font-weight:1000;font-style:italic;letter-spacing:-2px}#meter span{font-size:12px;font-weight:800}
+#action,#message{position:absolute;left:50%;transform:translateX(-50%);text-align:center;padding:12px 18px;font-size:13px;font-weight:bold;white-space:nowrap}#action{bottom:108px}#message{top:21%;color:#d1ff57;font-size:16px}
+kbd{background:#f5f6ea;color:#111d22;padding:3px 7px;border-radius:4px;font:bold 12px Arial;margin:0 4px 0 0;text-shadow:none}
+#panel{z-index:4;background:#07131ade;display:flex;justify-content:center;align-items:center;padding:4vh 4vw}#window{width:100%;max-width:1170px;max-height:91vh;display:flex;flex-direction:column;overflow:hidden;background:#11202a;border:1px solid #ffffff24;border-radius:15px;box-shadow:0 15px 55px #0005}
+nav{display:flex;align-items:center;gap:6px;padding:12px;border-bottom:1px solid #ffffff1c}nav button,.sub{background:#233641;font-size:13px;padding:12px 16px;border-radius:6px;font-weight:bold}nav button.sel,.sub.on{color:#13212c;background:#d1ff57}#close{margin-left:auto}
+#mapView{display:flex;height:72vh;min-height:0}#mapwrap{position:relative;flex:1;min-width:0;background:#162a33}#map{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}#zoom{position:absolute;top:15px;left:15px;display:flex;gap:6px}#zoom button{background:#0e1923;padding:9px 13px;border-radius:6px;font-weight:bold}#mapinfo{position:absolute;bottom:14px;left:14px;pointer-events:none;max-width:90%;font-size:12px;background:#0c1821dc;padding:9px;border-radius:6px}
+aside{width:255px;padding:18px;overflow-y:auto}#list{margin:12px 0}#list button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;padding:11px 8px;border-bottom:1px solid #ffffff13;background:none;font-size:13px}#list button.active{color:#d1ff57;background:#d1ff5714}#list button:hover{background:#ffffff12}aside .go{width:100%;min-width:0;padding:13px;gap:0;margin:10px 0}aside .sub{width:100%;margin-bottom:6px}
+.page{padding:24px;overflow:auto;line-height:1.6;font-size:14px;color:#d6e3e8}.page h2{color:white;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:18px 0}.grid div{padding:14px;background:#20333e;border-radius:6px}.page a{color:#d1ff57}.page pre{white-space:pre-wrap;font:12px/1.5 monospace}summary{cursor:pointer;color:#d1ff57}#touch{display:none;position:absolute;bottom:31px;left:15px;right:15px;justify-content:space-between;pointer-events:none}#touch button{pointer-events:auto;touch-action:none;width:51px;height:51px;font-size:18px;font-weight:bold;background:#10232bcb;border:1px solid #fff5;border-radius:50%;margin:2px}#touch #use{width:auto;border-radius:25px;padding:0 15px;font-size:12px;background:#d1ff57;color:#12242f}
+@media(pointer:coarse),(max-width:700px){#touch{display:flex;align-items:end}#mini{width:108px;bottom:101px;left:16px}#road{display:none}#meter{bottom:96px;right:20px}#meter b{font-size:32px}#action{bottom:165px;white-space:normal;min-width:146px}#job{top:10px;left:10px;max-width:53%;padding:10px}#job strong{font-size:14px;margin:5px 0}#job small{font-size:10px}#right{top:10px;right:10px;flex-wrap:wrap;justify-content:end;max-width:40%;padding:7px;gap:5px}#money{font-size:12px}#right button{font-size:11px;padding:7px}.over{font-size:9px}.over:before{width:12px}#credit{font-size:8px}#corner{font-size:12px}#panel{padding:1vh 1vw}#window{max-height:96vh}#mapView{height:82vh}aside{width:175px;padding:10px}nav button{font-size:11px;padding:10px}#message{top:30%}}
+@media(max-width:550px){#mapView{flex-direction:column}aside{width:100%;height:35%}#start{background:linear-gradient(90deg,#0a1626ee,#101a2655)}#corner{bottom:46px}#list{display:flex;overflow:auto;gap:8px}#list button{min-width:145px;background:#1d343c}aside .sub,aside .go{display:inline-flex;width:48%;font-size:11px;justify-content:center;margin:3px 0}#mini{width:88px}#action{font-size:10px;padding:8px}}
+@media(max-height:500px){h1{font-size:46px;margin:13px 0}.intro{margin:10px 0;font-size:12px}.go{padding:10px 14px}.link{margin:2px 18px 0 0}#mini{width:82px}#action{bottom:85px}#job small{display:none}}
+#spot{pointer-events:auto;position:absolute;bottom:46px;left:50%;transform:translateX(-50%);padding:12px 18px;max-width:40%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#d1ff57;font-size:13px;font-weight:bold}
+aside{width:300px;display:flex;flex-direction:column;padding:15px;gap:7px}aside>*{flex-shrink:0}aside #list{margin:0;overflow:auto;min-height:93px;flex:1 1 auto;scrollbar-width:thin}aside #list button{gap:10px}#list span small,#shopDetails small{display:block;font-size:10px;font-weight:400;color:#9eafb8;margin-top:3px}
+#search,#category{border:1px solid #52636b;color:white;background:#203541;border-radius:6px;font:13px Arial;padding:10px;width:100%;user-select:text;-webkit-user-select:text}#search::placeholder{color:#bfcbd0}#search:focus{outline:1px solid #d1ff57}#toggle{font-weight:700;font-size:13px;color:#d1ff57;cursor:pointer}#directory{vertical-align:middle;accent-color:#d1ff57}
+#shopDetails{font-size:13px;padding:10px;background:#223642;border-radius:5px}#focusShop{font-size:21px;float:right;background:#304757;border-radius:4px}aside .go,aside .sub{margin:0;padding:10px}#list>button>small{white-space:nowrap}#list button.active{border-radius:5px}#list button{overflow-wrap:anywhere}#goal{overflow-wrap:anywhere}
+@media(max-height:750px){aside>small:last-child{display:none}aside #list button{padding:8px}aside{gap:4px}#shopDetails{padding:7px}#mapView{height:78vh}}
+@media(max-width:730px){aside{width:202px}aside>small:last-child{display:none}#spot{bottom:92px;max-width:36%;font-size:11px}#right{max-width:44%}}
+@media(max-width:550px){aside{width:100%;display:grid;height:43%;grid-template-columns:1fr 1fr 1fr;gap:4px;align-items:center;padding:8px}#toggle{font-size:11px}aside #list{grid-column:1/-1;min-height:55px}#shopDetails{grid-column:1/-1}#category,#search{grid-column:span 2;font-size:12px;padding:7px}#total{font-size:9px}aside .go,aside .sub{width:100%;padding:10px 3px}#mapinfo{font-size:10px}#spot{bottom:82px}#job{max-width:47%}}
+</style></head>
+<body>
+<canvas id="world"></canvas>
+<div class="full" id="load"><div><div class="over">LAHORE &nbsp; / &nbsp; STREET SHIFT</div><small id="status">Unpacking Lahore…</small><hr></div></div>
+<div class="full" id="start" hidden><div>
+<div class="over">02 &nbsp; / &nbsp; Johar Town</div>
+<h1>LAHORE<span>STREET SHIFT</span></h1>
+<div class="intro">Your car is waiting at UCP.<br>Drive the city or explore 15,435 local listings.</div>
+<button id="play" class="go">Start shift <b>→</b></button>
+<button class="link" id="free">Free roam</button><button class="link" id="how">Controls &amp; settings</button>
+</div><div id="corner">University of Central Punjab<br><small>31.4469° N &nbsp; 74.2680° E</small></div></div>
+<div id="hud" class="full" hidden>
+<div id="job" class="box"><div id="phase" class="over"></div><strong id="goal"></strong><small id="hint"></small></div>
+<div id="right" class="box"><div id="money">Rs 0</div><button id="shopsButton">Shops</button><button id="atlas">Map &nbsp; M</button><button id="menu">Ⅱ</button></div>
+<canvas id="mini" width="460" height="460"></canvas><div id="road" class="box"></div>
+<button class="box" id="spot" hidden></button><div id="meter"></div><div class="box" id="action" hidden></div><div id="message" class="box" hidden></div>
+<div id="touch"><div><button data-code="KeyA">◀</button><button data-code="KeyD">▶</button></div><div><button id="use">Enter</button><button data-code="KeyS">▼</button><button data-code="KeyW">▲</button></div></div>
+</div>
+<div id="panel" class="full" hidden><div id="window">
+<nav><button id="mTab">City map</button><button id="hTab">Controls</button><button id="cTab">Credits</button><button id="close">Resume ✕</button></nav>
+<div id="mapView"><div id="mapwrap"><canvas id="map"></canvas><div id="zoom"><button id="plus">+</button><button id="minus">−</button><button id="center">Locate</button></div><div id="mapinfo">Click a road to set a destination. Drag to pan.</div></div>
+<aside>
+<label id="toggle"><input type="checkbox" id="directory"> Browse shops</label>
+<input id="search" placeholder="Search shops or roads" type="search" autocomplete="off" aria-label="Search shops or nearby roads">
+<select id="category" hidden aria-label="Category"><option value="-1">All categories</option></select>
+<small id="total"></small><div id="list"></div>
+<div id="shopDetails" hidden><button id="focusShop">◎</button><b id="shopName"></b><small id="shopInfo"></small></div><button class="go" id="gps">Set GPS route</button><button class="sub" id="jump">Fast travel</button><button class="sub" id="work">Resume shift</button><small>Fast travel switches to free roam. Orange dots have illustrated fronts. Blue dots mark listings only.</small></aside></div>
+<div class="page" id="help" hidden><h2>On the streets</h2>
+Walk up to your blue car and press E. Follow the lime trail to each drop-off. Slow below 30 km/h inside the marker to deliver. You can also finish a delivery on foot.
+<p>Open Shops to search by name, nearby road or category. Use the target button to centre a pin. Select GPS or Fast travel. An illustrated storefront gets a brief close-up, which movement cancels. Stop nearby to use View again. Map pins show source coordinates while GPS goes to an adjacent road.</p><div class="grid"><div><kbd>W</kbd><kbd>S</kbd> Move / brake / reverse</div><div><kbd>A</kbd><kbd>D</kbd> Turn / steer</div><div><kbd>E</kbd> Enter or exit when slow</div><div><kbd>Shift</kbd> Run on foot</div><div><kbd>Space</kbd> Handbrake</div><div><kbd>R</kbd> Recover car on road</div><div><kbd>M</kbd> Map and fast travel</div><div><kbd>C</kbd> Change camera</div><div><kbd>T</kbd> Day / dusk / night</div><div><kbd>H</kbd> Horn</div><div><kbd>Esc</kbd> Pause / resume</div><div>Drag the scene to look around</div></div>
+<p>Touch controls appear on phones. Hold an arrow to move or steer. Tap the map to navigate. Use the buttons below to recover or change the view.</p>
+<button class="sub" id="resetCar">Recover car</button> <button class="sub" id="cam">Camera</button> <button class="sub" id="time">Daylight</button> <button class="sub" id="quality">Quality</button> <button class="sub" id="audio">Sound</button> <button class="sub" id="home">Restart at UCP</button>
+<p>For smoother play on a laptop, choose Eco. Your current shift, money and position reset when you close or reload the game.</p></div>
+<div class="page" id="credits" hidden><h2>Lahore • Street Shift</h2>
+An original offline exploration game. The local map covers a rectangle around Lahore between 31.28° and 31.66° N and 74.08° and 74.55° E. Roads beyond this region end. Large datasets load by neighbourhood as you travel.
+<p>Map data © <a target="_blank" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, from <a href="https://download.geofabrik.de/asia/pakistan.html" target="_blank">Geofabrik Pakistan</a> (25 Dec 2026). The adapted map database is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">Open Database License 1.0</a>. Building outlines also use <a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank">Microsoft Global ML Building Footprints</a> under CDLA Permissive 2.0. The distributed data is embedded locally. <button class="sub" id="export">Export map data</button></p>
+<p>105,626 mapped road and path ways, 29,192 mapped building outlines and 609,443 additional satellite-derived outlines. These are features, not a verified count of individual buildings. Campus architecture is an artistic interpretation based on <a href="https://ucp.edu.pk/our-campus/" target="_blank">UCP</a> and campus photography. Heights, façades, landscaping, traffic, people, road widths and bridge grades are approximations. Some outlines may merge structures, omit places or include errors. GPS routes use simplified game roads and may ignore one-way rules. No real-world navigation, interiors or live traffic.</p>
+<p>The December 2026 shop directory combines OpenStreetMap with <a target="_blank" href="https://docs.overturemaps.org/guides/places/">Overture Maps</a> including © Foursquare Labs, Inc. The game has 12,052 illustrated storefront placements and 3,383 pin-only listings. Some branches may be misplaced, duplicated, closed or missing. Several designs reference storefront photos. The other façades use category templates. The directory is for exploration only. <a target="_blank" href="https://polyhaven.com/">Poly Haven</a> supplied CC0 skies and surface textures.</p><details><summary>Data format, credits and licenses</summary><pre id="notices"></pre></details></div>
+</div></div>
+<div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · Microsoft · Overture &nbsp; <button id="about">Data &amp; credits</button></div>
+<script src="three.js"></script>
+<script src="data.js"></script>
+<script src="district.js"></script>
+<script src="avenues.js"></script>
+<script src="market.js"></script>
+<script src="game.js"></script>
+</body></html>
